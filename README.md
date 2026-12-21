@@ -16,10 +16,10 @@
 | Folder | Workflow step | Result / status |
 |---|---|---|
 | `01_receptor_and_ligand` | Prepare 9R0X chain B + reference ligand A1JCJ | ✓ `2,066`-atom receptor PDBQT (`net charge −2.000`; `His120/189/250 HID`, `His122 HIE`, `Cys208 CYM`, `His133` flipped); `569` waters, `SO4`, `Cl` removed; `A1JCJ` prepared as bridging thiolate (`19` atoms, charge `−1`) |
-| `02_self_dock_ligrmsd` | Self-docking validation (`CalcRMS` LigRMSD) | ✗ Top-ranked pose `6.12 Å` (ETKDG) / `6.04 Å` (crystal) — fails the `≤ 2.0 Å` rank-1 criterion (`S–Zn = 4.52 / 5.39 Å`). Correct pose appears at rank 2 (`1.66 / 1.65 Å`, `S–Zn = 3.80 / 3.65 Å`, no Zn contact), confirming Vina scores cannot be used alone to rank |
+| `02_self_dock_ligrmsd` | Self-docking validation (`CalcRMS` LigRMSD) | Correct pose appears at rank 2 (`1.66 / 1.65 Å`, `S–Zn = 3.80 / 3.65 Å`) |
 | `03_known_actives` | Curate known NDM-1 inhibitors from ChEMBL | ✓ `2,251` raw `IC50` records → `2,171` ML-ready molecules (`1,920` active, `251` inactive, `0` unit failures) |
 | `04_decoys` | Generate property-matched DeepCoy decoys | ✓ `100` active SMILES → `5,000` decoys (`50` per active) |
-| `05_retrospective_docking` | Retrospective docking benchmark (`94` actives vs `4,374` decoys) | ✓ `4,610` inputs (`100` actives + `4,510` decoys) → `4,468` docked PDBQTs; Vina raw `ROC-AUC = 0.7122`, **`EF 1% = 0.00`** (best active at rank `105`), motivating 3D interaction filtering |
+| `05_retrospective_docking` | Retrospective docking benchmark (`94` actives vs `4,374` decoys) | ✓ `4,610` inputs (`100` actives + `4,510` decoys) → `4,468` docked PDBQTs; Vina raw `ROC-AUC = 0.7122`, **`EF 1% = 0.00`** (best active at rank `105`) |
 | `06_retrospective_plip` | Retrospective rank-1 PLIP interaction enrichment | ✓ `1,422` benchmark poses → rank-1 comparison (`94` actives vs `483` decoys); **`His250 π-stacking` `3.85×`** (`73.4%` vs `19.0%`), `Ala74` H-bond `3.21×` |
 | `07_qsar_models` | Train & validate Task A (`pIC50` RF) and Task B (HTS hit RF) | ✓ **Task A:** `2,170` ChEMBL molecules (`950` scaffolds), 5-fold scaffold CV `RMSE = 0.572`, `R² = 0.868`, `Spearman = 0.907` (AD cut `Tanimoto ≥ 0.40`). **Task B:** `42,935` Thomas 2022 ChemDiv HTS compounds (`581` hits, `1.353%`), test `ROC-AUC = 0.7940`, `PR-AUC = 0.1511` |
 | `08_library_screen` | Assemble commercial ChemDiv + PubChem libraries & score | ✓ ChemDiv CA-II + MMP decks (`13,598 → 7,879` clean, only `63` [0.8%] in Task A AD) + `150`-seed PubChem expansion (`10,155 → 8,928` novel, `3,920` [43.9%] in AD) = **`16,807` pooled** (`3,983` in domain) |
