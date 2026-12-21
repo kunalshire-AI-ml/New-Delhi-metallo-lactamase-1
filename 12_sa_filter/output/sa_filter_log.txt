@@ -1,0 +1,47 @@
+============================================================================
+STEP 13 -- synthetic accessibility, calibrated on the known actives
+============================================================================
+  known actives        1918
+  SA  p5 2.59  median 3.32  p95 4.12  max 5.35
+
+  textbook gate        rejects known actives
+  SA <= 4.0              136 of 1918 (  7.1%)
+  SA <= 4.5               13 of 1918 (  0.7%)
+  SA <= 5.0                4 of 1918 (  0.2%)
+  SA <= 6.0                0 of 1918 (  0.0%)
+
+  APPLIED: SA in [2.59, 4.12]
+
+INPUT  Non-Toxic.csv  (1663 non-toxic compounds)
+  joined to admet_passed_1723.csv: 1663 of 1663 matched
+
+  SilicoTox applicability domain: 9 of 1663 inside (0.5%)
+  *** WARNING: most of these compounds are OUTSIDE the
+  *** toxicity model's domain, so 'Non-Toxic' is a weak
+  *** statement for them. Carried as a column, not trusted.
+
+  CROSS-CHECK vs SilicoTox's own SA_Score
+    median |difference| 0.0029   max 1.6841
+    disagreeing by > 0.5: 13 of 1663
+
+SA DISTRIBUTION OF THE INPUT
+  p5 2.87  p25 3.32  median 3.65  p75 3.97  p95 4.41  max 5.33
+
+RESULT
+  in                                    1663
+  - above SA 4.12 (hard to make)         -231
+  - below SA 2.59 (fragment risk)          -7
+                                      ------
+  SURVIVED                              1425  (85.7%)
+    of those, no Brenk alert            1149
+  stereo-only duplicates collapsed       147  (1425 -> 1278)
+
+wrote 13_sa/
+  sa_all_scored.csv                           1448.3 KB
+  sa_filter_log.txt                              1.5 KB
+  sa_filter_report.json                          0.6 KB
+  sa_passed_1425.csv                          1235.6 KB
+  sa_passed_1425.smi                           107.5 KB
+  sa_passed_stereo_deduped_1278.csv           1107.5 KB
+  sa_passed_stereo_deduped_1278.smi             95.7 KB
+  sa_removed_238.csv                           213.5 KB

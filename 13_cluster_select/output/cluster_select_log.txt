@@ -1,0 +1,45 @@
+==========================================================================
+STEP 14 -- chemotype-preserving selection for docking
+==========================================================================
+  input   13_sa\sa_passed_stereo_deduped_1278.csv  (1278 compounds)
+
+  distinct Murcko scaffolds        555
+  Butina clusters @ Tanimoto 0.7   542
+
+  >>> HARD FLOOR: 555 compounds.
+      Keeping one of every scaffold needs 555; keeping one of
+      every cluster needs 542. Any selection smaller
+      than 555 LOSES a chemotype. Lower --cutoff to shrink the
+      cluster count, but the 555-scaffold floor does not move.
+
+  greedy cover of 555 scaffolds + 542 clusters
+  = SELECTED                       697   (floor 555, overshoot 142)
+
+COVERAGE AUDIT
+  Murcko scaffolds  555/555  (ALL PRESERVED)
+  Butina clusters   542/542  (ALL PRESERVED)
+
+  zinc-binding groups, before -> after
+    tetrazole       838 ( 65.6%) ->  476 ( 68.3%)
+    sulfonamide    1166 ( 91.2%) ->  638 ( 91.5%)
+    carboxylate      18 (  1.4%) ->    7 (  1.0%)
+    thiol             5 (  0.4%) ->    3 (  0.4%)
+    triazole         13 (  1.0%) ->    8 (  1.1%)
+    hydroxamate       0 (  0.0%) ->    0 (  0.0%)
+
+  property ranges, before -> after
+    MW       331.4-  551.6 (med  474.1)  ->   331.4-  551.6 (med  472.6)
+    cLogP     -2.5-    3.0 (med    0.3)  ->    -2.5-    3.0 (med    0.3)
+    TPSA     114.8-  249.7 (med  192.9)  ->   114.8-  249.7 (med  188.9)
+    sim      0.400-  0.797 (med  0.690)  ->   0.400-  0.797 (med  0.690)
+
+  Brenk-flagged in the selection: 158 of 697  (kept; drop at the ordering stage, not here)
+
+wrote 16_cluster_select/
+  all_with_cluster_id.csv               1171.9 KB
+  cluster_select_log.txt                   1.6 KB
+  docking_set_551.csv                    497.0 KB
+  docking_set_551.smi                     41.4 KB
+  docking_set_697.csv                    636.5 KB
+  docking_set_697.smi                     51.9 KB
+  selection_report.json                    0.5 KB

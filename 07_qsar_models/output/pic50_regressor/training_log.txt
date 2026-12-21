@@ -1,0 +1,61 @@
+========================================================================
+NDM-1 pIC50 REGRESSOR
+========================================================================
+
+DATA
+  2247 usable records -> 2170 unique structures
+  measured more than once : 73
+  replicate spread > 1 log: 10
+  pIC50 2.70 - 11.52, mean 8.39, SD 1.57
+  features 2265 = 2048 ECFP4 counts + 217 RDKit
+  Murcko scaffolds 950
+  scaffold-grouped folds: [434, 434, 434, 434, 434]
+  hyperparameters {'n_estimators': 1000, 'min_samples_leaf': 1, 'max_features': 0.3, 'random_state': 20261207, 'n_jobs': -1}
+
+5-FOLD SCAFFOLD-GROUPED CV, WITH CONTROLS
+  fold 0: n= 434  RMSE 0.569  1-NN 0.691
+  fold 1: n= 434  RMSE 0.571  1-NN 0.805
+  fold 2: n= 434  RMSE 0.579  1-NN 0.786
+  fold 3: n= 434  RMSE 0.497  1-NN 0.746
+  fold 4: n= 434  RMSE 0.637  1-NN 0.845
+
+                            RMSE     MAE      R2  Spearman
+  THIS MODEL               0.572   0.410   0.868     0.907
+  1-NN ECFP4               0.776   0.549   0.756     0.841
+  RF on 3 descriptors      0.769   0.561   0.761     0.839
+  predict the mean         1.582
+
+Y-RANDOMISATION (10 runs) -- target shuffled, pipeline retrained
+  run  1: RMSE 1.649  R2 -0.099
+  run  2: RMSE 1.642  R2 -0.089
+  run  3: RMSE 1.648  R2 -0.097
+  run  4: RMSE 1.642  R2 -0.089
+  run  5: RMSE 1.649  R2 -0.099
+  run  6: RMSE 1.648  R2 -0.098
+  run  7: RMSE 1.661  R2 -0.115
+  run  8: RMSE 1.652  R2 -0.103
+  run  9: RMSE 1.658  R2 -0.111
+  run 10: RMSE 1.660  R2 -0.113
+  scrambled RMSE 1.651 +/- 0.007, R2 -0.101
+  real model     RMSE 0.572, R2 +0.868
+  PASS -- scrambled models are far worse, the fit is real
+
+APPLICABILITY DOMAIN -- out-of-fold error by similarity
+  Tanimoto         n    RMSE  Spearman  (n<20 is not evidence)
+  0.00-0.25        8   1.218    -0.240  <-- too few to conclude anything
+  0.25-0.30        9   1.594     0.561  <-- too few to conclude anything
+  0.30-0.35       14   1.575     0.552  <-- too few to conclude anything
+  0.35-0.40       14   1.412     0.758  <-- too few to conclude anything
+  0.40-0.50       48   1.119     0.539
+  0.50-0.60      115   0.749     0.905
+  0.60-1.01     1962   0.499     0.903
+
+LEARNING CURVE -- is the model limited by data or by the task?
+   10% (  217 mols)  train 0.238  holdout 0.728
+   25% (  542 mols)  train 0.219  holdout 0.630
+   50% ( 1085 mols)  train 0.219  holdout 0.563
+   75% ( 1627 mols)  train 0.210  holdout 0.528
+  100% ( 2170 mols)  train 0.206  holdout nan
+
+FINAL MODEL on all 2170 molecules
+  OOB R2 0.8908

@@ -1,0 +1,24 @@
+STEP 06 LIGAND PREPARATION LEDGER
+engine=meeko  seed=20261207  mw_match=False
+
+stage                                           IN     OUT  REMOVED  reason
+----------------------------------------------------------------------------------------------------
+actives: lines in input file                   101     101        0  
+actives: valid SMILES                          101     101        0  RDKit parse
+actives: unique structures                     101     101        0  duplicate canonical SMILES
+actives: dockable elements                     101     100        1  boron has no AutoDock atom type; Vina cannot score it
+decoys: lines in input file                   5000    5000        0  
+decoys: valid SMILES                          5000    5000        0  RDKit parse
+decoys: unique structures                     5000    4962       38  duplicate canonical SMILES
+decoys: >= 12 heavy atoms                     4962    4820      142  smaller than the smallest active; DeepCoy emitted methane and water
+decoys: convertible chemistry                 4820    4803       17  NaN/inf Gasteiger charge or non-standard element; meeko cannot convert these
+decoys: plausible motifs                      4803    4528      275  peroxide O-O or allene C=C=C; DeepCoy artefacts that no screening library would contain (--keep-implausible to retain)
+decoys: parent is one of the actives          4528    4528        0  decoy-file parent absent from decoys_project1_input.txt
+3D + PDBQT conversion                         4628    4610       18  meeko; see conversion_failures.json
+----------------------------------------------------------------------------------------------------
+FINAL: 100 actives + 4510 decoys = 4610 pdbqt files
+ratio 1:45.1
+
+KNOWN RESIDUAL BIAS: decoys average ~46 Da lighter and ~2 fewer
+rotatable bonds than the actives. Docking score scales with size,
+so report enrichment on LIGAND EFFICIENCY as well as raw score.

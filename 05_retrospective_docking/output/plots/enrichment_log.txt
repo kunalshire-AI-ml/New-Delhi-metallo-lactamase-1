@@ -1,0 +1,131 @@
+==========================================================================
+STEP 06 -- AutoDock Vina retrospective benchmark, NDM-1 (9R0X chain B)
+==========================================================================
+  source            06_dock_active_decoy\docking_results.csv
+  actives           94
+  decoys            4374  (DeepCoy, property-matched)
+  total ranked      4468   ratio 1 : 46.5
+  base hit rate     2.104%   -> random EF = 1.00
+  seeds             analysis 20261207, 5000 permutations, 5000 bootstrap
+
+==========================================================================
+RANKING METRICS
+==========================================================================
+             ranked_by  roc_auc  pr_auc  pr_over_random  bedroc_a20
+        Vina raw score   0.7122  0.0360            1.71      0.0779
+molecular weight alone   0.5875  0.0495            2.35      0.0927
+heavy-atom count alone   0.5844  0.0258            1.23      0.0800
+     ligand efficiency   0.5641  0.0224            1.06      0.0231
+  theoretical random:  ROC 0.5000   PR-AUC 0.0210
+
+==========================================================================
+ENRICHMENT BY DEPTH (Vina raw score)
+==========================================================================
+    depth  cmpds  actives  expected  hit rate     EF
+     0.1%      4        0      0.08     0.00%   0.00
+     0.5%     22        0      0.46     0.00%   0.00
+     1.0%     45        0      0.95     0.00%   0.00
+     2.0%     89        0      1.87     0.00%   0.00
+     5.0%    223        5      4.69     2.24%   1.07
+    10.0%    447       15      9.40     3.36%   1.60
+    20.0%    894       36     18.81     4.03%   1.91
+    50.0%   2234       80     47.00     3.58%   1.70
+  recall at 20%: 36/94 = 38.3%
+
+==========================================================================
+SCORE DISTRIBUTIONS (kcal/mol)
+==========================================================================
+  actives  n=   94  mean  -7.936  sd 0.481  median  -7.974  best  -9.126  worst  -6.646
+  decoys   n= 4374  mean  -7.403  sd 0.873  median  -7.446  best -10.717  worst   1.920
+  separation -0.533 kcal/mol   Cohen d 0.757
+  Mann-Whitney U 118324   p = 8.870e-13  (actives score lower)
+  MW  actives 544.5 Da   decoys 510.0 Da   diff +34.5
+
+  best active  ACT_0048  -9.126  -> RANK 105 of 4468
+  best decoy   DEC_004331  -10.717
+  decoys scoring better than every active: 104
+
+==========================================================================
+MW CONFOUND TEST -- does any signal survive removing molecular size?
+==========================================================================
+  Pearson r(MW, Vina score) = -0.2685   p = 1.264e-74
+  fit: score = -0.00215 x MW + -6.315  (-0.215 kcal/mol per 100 Da)
+                           raw score   MW-residual
+  ROC-AUC                     0.7122        0.6887
+  PR-AUC                      0.0360        0.0342
+  BEDROC a=20                 0.0779        0.0740
+  EF 1%                       0.0000        0.0000
+  EF 5%                       1.0657        0.8526
+
+==========================================================================
+MEASURED RANDOM BASELINE (5000 label permutations)
+==========================================================================
+  BEDROC a=20  random mean 0.0613   95% range [0.0278, 0.0993]
+  PR-AUC       random mean 0.0228   95% range [0.0183, 0.0318]
+
+  Vina raw score           BEDROC 0.0779 (p=0.1846)   PR-AUC 0.0360 (p=0.0066)
+  molecular weight alone   BEDROC 0.0927 (p=0.0524)   PR-AUC 0.0495 (p=0.0000)
+  heavy-atom count alone   BEDROC 0.0800 (p=0.1598)   PR-AUC 0.0258 (p=0.1422)
+  ligand efficiency        BEDROC 0.0231 (p=0.9922)   PR-AUC 0.0224 (p=0.4720)
+
+==========================================================================
+STRATIFIED BOOTSTRAP (5000 resamples)
+==========================================================================
+  ROC-AUC  median 0.7121   95% CI [0.6714, 0.7508]
+  EF   0.1%  median  0.000   95% CI [ 0.000,  0.000]   P(EF>1) =   0.0%
+  EF   0.5%  median  0.000   95% CI [ 0.000,  0.000]   P(EF>1) =   0.0%
+  EF   1.0%  median  0.000   95% CI [ 0.000,  0.000]   P(EF>1) =   0.0%
+  EF   2.0%  median  0.000   95% CI [ 0.000,  0.534]   P(EF>1) =   1.4%
+  EF   5.0%  median  1.066   95% CI [ 0.213,  2.131]   P(EF>1) =  59.1%
+  EF  10.0%  median  1.595   95% CI [ 0.851,  2.339]   P(EF>1) =  94.0%
+  EF  20.0%  median  1.861   95% CI [ 1.382,  2.339]   P(EF>1) = 100.0%
+  EF  50.0%  median  1.702   95% CI [ 1.553,  1.830]   P(EF>1) = 100.0%
+
+  CAVEAT, stated on the figure: the actives' scores are FIXED. The best
+  active ranks 105 of 4468, far below the 1% cut (45), so no
+  resample can lift one above it. The EF 1% interval is STRUCTURAL, not
+  evidential -- quote the rank of the best active instead.
+
+==========================================================================
+DECOY PROPERTY MATCHING -- a defect in the benchmark, not in Vina
+==========================================================================
+  heaviest decoy  991.1 Da
+  heaviest active 1089.0 Da
+  actives ABOVE every decoy: 2 (ACT_0042, ACT_0046)
+  -> that region has a 100% hit rate by construction, so ranking on
+     MW descending places them at ranks 1-2 for free.
+
+   percentile   actives    decoys
+          50%     524.1     513.6
+          75%     544.8     539.6
+          90%     579.1     565.7
+          95%     745.8     592.7
+          99%    1064.8     958.0
+         100%    1089.0     991.1
+
+  metrics recomputed on the PROPERTY-MATCHED subset only (MW <= 991.1 Da):
+    retained 4466 of 4468  (92 actives, 4374 decoys)
+    Vina raw score           ROC 0.7137  PR 0.0357  BEDROC 0.0792  EF1% 0.00  EF5% 1.09
+    molecular weight alone   ROC 0.5786  PR 0.0257  BEDROC 0.0682  EF1% 3.24  EF5% 0.87
+    heavy-atom count alone   ROC 0.5756  PR 0.0241  BEDROC 0.0574  EF1% 0.00  EF5% 0.87
+    ligand efficiency        ROC 0.5759  PR 0.0224  BEDROC 0.0235  EF1% 0.00  EF5% 0.65
+
+  READ THIS CAREFULLY: removing the unmatched tail removes MW's
+  advantage, because that advantage was the hole. It does NOT rescue
+  Vina -- Vina's EF at purchasable depths is 0.00 either way, and its
+  best active still ranks 105th. The two findings are independent.
+
+==========================================================================
+wrote 06_dock_active_decoy\plots/
+  enrichment_bootstrap_ci.csv             0.2 KB
+  enrichment_by_depth.csv                 0.2 KB
+  enrichment_log.txt                      6.3 KB
+  enrichment_metrics.json                 6.1 KB
+  fig1_roc_pr.png                       142.3 KB
+  fig2_enrichment.png                   112.3 KB
+  fig3_score_distribution.png            75.0 KB
+  fig4_mw_confound.png                  127.7 KB
+  fig5_null_permutation.png              73.6 KB
+  fig6_ef_bootstrap.png                  72.5 KB
+  fig7_decoy_matching.png                72.7 KB
+  ranking_metrics.csv                     0.2 KB

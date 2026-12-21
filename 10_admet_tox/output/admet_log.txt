@@ -1,0 +1,92 @@
+============================================================================
+STEP 11 -- ADMET, calibrated on the known actives
+============================================================================
+  calibration set   NDM1_ML_ready.csv, Label==1
+  parsed            1918 of 1920 actives
+  window            p5 to p95 of the actives
+
+WHAT STANDARD RULES WOULD DO TO THESE ACTIVES
+  (the justification for not using them)
+  rule                                pass    rejects known inhibitors
+  Lipinski (all four)                57.7%                 811 of 1918
+  Veber (TPSA<=140 & RotB<=10)       19.6%                1542 of 1918
+  QED >= 0.5                         29.3%                1356 of 1918
+  no PAINS alert                     99.8%                   3 of 1918
+  no Brenk alert                     90.3%                 186 of 1918
+
+  Veber alone discards 1542 of 1918 known NDM-1
+  inhibitors. It is not applied. Neither is Lipinski or QED --
+  every approved BLI (avibactam, vaborbactam, relebactam) is IV,
+  and those rules predict ORAL absorption.
+
+SYNTHETIC ACCESSIBILITY (Ertl & Schuffenhauer; 1 easy, 10 hard)
+  actives     p5 2.59  median 3.32  p95 4.12  max 5.35
+  a 'SA <= 4.0' gate would reject 136 of 1918 known actives (7.1%)
+  a 'SA <= 5.0' gate would reject 4 of 1918 known actives (0.2%)
+  a 'SA <= 6.0' gate would reject 0 of 1918 known actives (0.0%)
+  -> reported as a column, not enforced (--enforce-sa to change that)
+
+CALIBRATED WINDOWS, p5-p95 of the actives
+  property         min       max    median
+  MW             329.4     551.6     471.5   Da
+  cLogP           -2.5       3.1       0.1   
+  TPSA           114.6     250.1     188.3   A^2
+  HBD              2.0       6.0       4.0   
+  HBA              6.0      12.0       9.0   
+  RotB             3.0       9.0       6.0   
+
+INPUT  simsearch_novel.csv  (3671 compounds)
+
+PER-CRITERION RESULTS
+  criterion                             pass    fail   % pass
+  MW in [329.4, 551.6]                  2450    1221    66.7%
+  cLogP in [-2.5, 3.1]                  2774     897    75.6%
+  TPSA in [114.6, 250.1]                2979     692    81.1%
+  HBD in [2.0, 6.0]                     2938     733    80.0%
+  HBA in [6.0, 12.0]                    2831     840    77.1%
+  RotB in [3.0, 9.0]                    2755     916    75.0%
+  ALL SIX PROPERTIES                    1742    1929    47.5%
+  SA in [2.59, 4.12] (REPORTED)         2770     901    75.5%
+    above the window (harder than 95% of actives): 694
+    below the window (simpler -- fragment risk)  : 207
+  no PAINS alert                        3627      44    98.8%
+  no Brenk alert (FLAG only)            2250    1421    61.3%
+
+PASSED  1723 of 3671  (46.9%)
+  tier           in   passed       %
+  CHEMDIV         6        0    0.0%
+  PUBCHEM      3665     1723   47.0%
+
+  most common Brenk alerts among candidates:
+      416  iodine
+      363  imine_1
+      356  Oxygen-nitrogen_single_bond
+      327  hydrazine
+      168  Aliphatic_long_chain
+      161  sulphur_nitrogen_single_bond
+
+SMILES EXPORT  (SMILES<TAB>ID, sorted by predicted pIC50, LF endings)
+  admet_passed_1723.smi                         1723
+  admet_passed_clean_1296.smi                   1296
+  admet_passed_brenk_flagged_427.smi             427
+  admet_passed_stereo_deduped_1544.smi          1544
+  stereo-only duplicates collapsed: 179  (1723 isomeric -> 1544 flat structures)
+  use the stereo-deduped file downstream -- the extras are the same
+  compound re-deposited with different stereo annotation, and they
+  would multiply-count in clustering or any top-N selection.
+
+wrote 11_admet_tox/
+  admet_all_scored.csv                      1398.7 KB
+  admet_calibration.json                       1.5 KB
+  admet_log.txt                                3.6 KB
+  admet_passed.csv                           638.4 KB
+  admet_passed_1723.csv                      638.4 KB
+  admet_passed_1723.smi                      130.6 KB
+  admet_passed_brenk_flagged_427.csv         166.5 KB
+  admet_passed_brenk_flagged_427.smi          31.4 KB
+  admet_passed_clean_1296.csv                472.4 KB
+  admet_passed_clean_1296.smi                 99.2 KB
+  admet_passed_stereo_deduped_1544.csv       571.6 KB
+  admet_passed_stereo_deduped_1544.smi       116.1 KB
+  fig1_calibration.png                       112.2 KB
+  fig2_standard_rules_vs_actives.png          41.5 KB
