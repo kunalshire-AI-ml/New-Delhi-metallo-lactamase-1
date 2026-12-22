@@ -15,7 +15,7 @@
 
 | Folder | Workflow step | Result / status |
 |---|---|---|
-| `01_receptor_and_ligand` | Prepare 9R0X chain B + reference ligand A1JCJ | ✓ `2,066`-atom receptor PDBQT (`net charge −2.000`; `His120/189/250 HID`, `His122 HIE`, `Cys208 CYM`, `His133` flipped); `569` waters, `SO4`, `Cl` removed; `A1JCJ` prepared as bridging thiolate (`19` atoms, charge `−1`) |
+| `01_receptor_and_ligand` | Prepare 9R0X chain B + reference ligand A1JCJ | ✓ `2,066`-atom receptor PDBQT (`net charge −2.000`; `His120/189/250 HID`, `His122 HIE`, `Cys208 CYM`, `His133` flipped). `569` waters, `SO4`, `Cl` removed; `A1JCJ` prepared |
 | `02_self_dock_ligrmsd` | Self-docking validation (`CalcRMS` LigRMSD) | Correct pose appears at rank 2 (`1.66 / 1.65 Å`, `S–Zn = 3.80 / 3.65 Å`) |
 | `03_known_actives` | Curate known NDM-1 inhibitors from ChEMBL | ✓ `2,251` raw `IC50` records → `2,171` ML-ready molecules (`1,920` active, `251` inactive, `0` unit failures) |
 | `04_decoys` | Generate property-matched DeepCoy decoys | ✓ `100` active SMILES → `5,000` decoys (`50` per active) |
