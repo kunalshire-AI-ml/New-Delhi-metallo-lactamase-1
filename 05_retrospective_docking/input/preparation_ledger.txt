@@ -1,5 +1,4 @@
 STEP 06 LIGAND PREPARATION LEDGER
-engine=meeko  seed=20261207  mw_match=False
 
 stage                                           IN     OUT  REMOVED  reason
 ----------------------------------------------------------------------------------------------------
@@ -18,7 +17,3 @@ decoys: parent is one of the actives          4528    4528        0  decoy-file 
 ----------------------------------------------------------------------------------------------------
 FINAL: 100 actives + 4510 decoys = 4610 pdbqt files
 ratio 1:45.1
-
-KNOWN RESIDUAL BIAS: decoys average ~46 Da lighter and ~2 fewer
-rotatable bonds than the actives. Docking score scales with size,
-so report enrichment on LIGAND EFFICIENCY as well as raw score.
